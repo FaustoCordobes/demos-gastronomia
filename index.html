@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos para gastronomía — F-C Web Studio</title>
+<meta name="description" content="Tres herramientas para restaurantes, cafeterías y pastelerías: carta virtual con reservas, control de stock y calculadora de costos y precios.">
+<meta name="theme-color" content="#1f2d27">
+<style>
+:root{--bg:#f6f3ee;--ink:#1d221f;--ink-2:#4f5752;--line:#e2ddd3;--card:#fff;--green:#1f2d27;--amber:#f0b44c;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+:focus-visible{outline:3px solid #c26a2d;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.1rem}
+header{background:var(--green);color:#fff;padding:2.6rem 0 2.2rem}
+.brand{font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;color:#bcd0c6;margin:0 0 .6rem;font-weight:700}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1;margin:0 0 .7rem;max-width:20ch}
+header p{margin:0;max-width:58ch;color:#dbe6df;font-size:1.05rem}
+main{padding:2rem 0 3rem}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+a.app{display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;color:inherit;text-decoration:none;min-height:100%}
+a.app:hover{border-color:#b9b2a5;box-shadow:0 6px 20px rgb(30 30 20 / .07)}
+.ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center}
+.ico svg{width:34px;height:34px}
+.tag{font-size:.8rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+a.app h2{margin:0;font-size:1.35rem;line-height:1.2}
+a.app p{margin:0;color:var(--ink-2)}
+a.app ul{margin:0;padding-left:1.1rem;color:var(--ink-2);font-size:.95rem}
+.go{margin-top:auto;display:inline-flex;align-items:center;gap:.4rem;font-weight:800;color:var(--green);padding-top:.4rem}
+.note{margin-top:1.6rem;color:var(--ink-2);font-size:.95rem;max-width:70ch}
+footer{border-top:1px solid var(--line);background:#fff;padding:1.3rem 0}
+footer .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border-radius:10px;background:#c26a2d;color:#fff;font-weight:700;text-decoration:none}
+.muted{color:var(--ink-2);font-size:.92rem}
+@media (prefers-reduced-motion:no-preference){a.app{transition:border-color .15s,box-shadow .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="brand">F-C Web Studio · Demos</p>
+  <h1>Herramientas para tu local gastronómico</h1>
+  <p>Tocá una para probarla. Todas tienen datos de ejemplo y funcionan desde el celular, sin instalar nada.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="grid">
+    <a class="app" href="carta/">
+      <div class="ico" style="background:#fbe8cf;color:#9a5a12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+      <span class="tag">Restaurante</span>
+      <h2>Carta virtual con reservas</h2>
+      <p>La carta en el celular del cliente, con precios, alérgenos y pedidos por WhatsApp.</p>
+      <ul><li>Español, inglés y portugués</li><li>Reservas que revisan si hay lugar</li><li>QR por mesa para llamar al mozo</li></ul>
+      <span class="go">Ver la carta →</span>
+    </a>
+    <a class="app" href="inventario/">
+      <div class="ico" style="background:#dfe8f3;color:#1e3557" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></div>
+      <span class="tag">Cafetería</span>
+      <h2>Control de stock</h2>
+      <p>El stock baja solo con cada venta y te avisa qué pedir antes de quedarte sin café o leche.</p>
+      <ul><li>Mínimos y días que te alcanza</li><li>Vencimientos y desperdicio en $</li><li>Pedido al proveedor por WhatsApp</li></ul>
+      <span class="go">Ver el inventario →</span>
+    </a>
+    <a class="app" href="costos/">
+      <div class="ico" style="background:#f6dde3;color:#8a2c45" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/></svg></div>
+      <span class="tag">Pastelería</span>
+      <h2>Costos y precios justos</h2>
+      <p>Cargás lo que pagás por los ingredientes y te dice a cuánto vender cada torta para ganar lo que querés.</p>
+      <ul><li>Costo por receta y por porción</li><li>Precio con IVA o monotributo</li><li>Presupuestos para encargos</li></ul>
+      <span class="go">Ver la calculadora →</span>
+    </a>
+  </div>
+  <p class="note">Son demos: lo que cargues se guarda solo en este navegador. La versión para tu local se adapta a tu marca, tus productos y tu forma de trabajar.</p>
+</main>
+
+<footer><div class="wrap">
+  <span class="muted">Propiedad de Cordobes Fausto · F-C Web Studio</span>
+  <a class="btn" href="https://wa.me/542944242906?text=Hola%20Fausto%2C%20vi%20las%20demos%20para%20gastronom%C3%ADa%20y%20quiero%20consultarte" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+</div></footer>
+</body>
+</html>
