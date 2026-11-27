@@ -620,6 +620,7 @@ if(location.hash==='#local'){ document.body.classList.add('local'); renderPanel(
 renderCarta();
 setInterval(()=>{ if(!document.body.classList.contains('local')) { const y=scrollY; renderCarta(); scrollTo(0,y);} },60000);
 </script>
+<script src="../tablas.js"></script>
 <script src="../guia.js"></script>
 <script>
 Guia.init({
