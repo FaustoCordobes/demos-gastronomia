@@ -4,78 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demos para gastronomía — F-C Web Studio</title>
-<meta name="description" content="Tres herramientas para restaurantes, cafeterías y pastelerías: carta virtual con reservas, control de stock y calculadora de costos y precios.">
+<meta name="description" content="Tres herramientas para cualquier local gastronómico: carta virtual con reservas, control de stock y calculadora de costos y precios. Probalas gratis desde el celular.">
 <meta name="theme-color" content="#1f2d27">
 <style>
-:root{--bg:#f6f3ee;--ink:#1d221f;--ink-2:#4f5752;--line:#e2ddd3;--card:#fff;--green:#1f2d27;--amber:#f0b44c;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root{--bg:#f6f3ee;--ink:#1d221f;--ink-2:#4f5752;--line:#e2ddd3;--card:#fff;--green:#1f2d27;--amber:#f0b44c;--copper:#c26a2d;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
-:focus-visible{outline:3px solid #c26a2d;outline-offset:3px}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 1.1rem}
-header{background:var(--green);color:#fff;padding:2.6rem 0 2.2rem}
+header{background:var(--green);color:#fff;padding:2.4rem 0 2.2rem}
 .brand{font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;color:#bcd0c6;margin:0 0 .6rem;font-weight:700}
-h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1;margin:0 0 .7rem;max-width:20ch}
-header p{margin:0;max-width:58ch;color:#dbe6df;font-size:1.05rem}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1;margin:0 0 .8rem;max-width:22ch}
+.lead{margin:0 0 1.2rem;max-width:60ch;color:#dbe6df;font-size:1.08rem}
+.any{background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;padding:.9rem 1rem;max-width:760px}
+.any strong{display:block;color:#fff;font-size:1.02rem;margin-bottom:.5rem}
+.rubros{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.rubros li{background:#ffffff1f;color:#eef4f0;border-radius:999px;padding:.2rem .7rem;font-size:.9rem;font-weight:600}
 main{padding:2rem 0 3rem}
+.steps{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:0 0 2rem;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:.75rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;counter-increment:s}
+.steps li::before{content:counter(s);flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:800}
+.steps b{display:block}
+.steps span{color:var(--ink-2);font-size:.95rem}
+h2.sec{font-size:1.35rem;margin:0 0 1rem}
 .grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-a.app{display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;color:inherit;text-decoration:none;min-height:100%}
-a.app:hover{border-color:#b9b2a5;box-shadow:0 6px 20px rgb(30 30 20 / .07)}
-.ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center}
-.ico svg{width:34px;height:34px}
-.tag{font-size:.8rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
-a.app h2{margin:0;font-size:1.35rem;line-height:1.2}
+a.app{display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem;color:inherit;text-decoration:none;min-height:100%}
+a.app:hover{border-color:#b9b2a5;box-shadow:0 8px 24px rgb(30 30 20 / .08)}
+.top{display:flex;gap:.9rem;align-items:center}
+.ico{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto}
+.ico svg{width:32px;height:32px}
+a.app h3{margin:0;font-size:1.3rem;line-height:1.2}
+.qs{margin:0;font-weight:700;color:var(--ink)}
 a.app p{margin:0;color:var(--ink-2)}
-a.app ul{margin:0;padding-left:1.1rem;color:var(--ink-2);font-size:.95rem}
-.go{margin-top:auto;display:inline-flex;align-items:center;gap:.4rem;font-weight:800;color:var(--green);padding-top:.4rem}
-.note{margin-top:1.6rem;color:var(--ink-2);font-size:.95rem;max-width:70ch}
+a.app ul{margin:0;padding-left:1.15rem;color:var(--ink-2);font-size:.95rem}
+.para{background:#f4f1ea;border-radius:10px;padding:.55rem .75rem;font-size:.9rem;color:var(--ink-2)}
+.para b{color:var(--ink)}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:48px;border-radius:12px;background:var(--green);color:#fff;font-weight:800}
+a.app:hover .go{background:#2e4a3d}
+.note{margin-top:1.8rem;color:var(--ink-2);font-size:.95rem;max-width:72ch}
+.cta{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem}
+.cta p{margin:0;max-width:52ch}
 footer{border-top:1px solid var(--line);background:#fff;padding:1.3rem 0}
 footer .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border-radius:10px;background:#c26a2d;color:#fff;font-weight:700;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.5rem 1.1rem;border-radius:12px;background:var(--copper);color:#fff;font-weight:800;text-decoration:none}
+.btn:hover{background:#a85a24}
 .muted{color:var(--ink-2);font-size:.92rem}
+@media (min-width:900px){header{padding:3rem 0 2.6rem}}
 @media (prefers-reduced-motion:no-preference){a.app{transition:border-color .15s,box-shadow .15s}}
 </style>
 </head>
 <body>
+<div class="fc-bar"><div class="fc-bar-in">
+  <span class="fc-back" style="cursor:default">F-C Web Studio</span>
+  <button class="fc-help" id="fcHelp" type="button" aria-pressed="false">Modo explicación</button>
+</div></div>
+
 <header><div class="wrap">
-  <p class="brand">F-C Web Studio · Demos</p>
-  <h1>Herramientas para tu local gastronómico</h1>
-  <p>Tocá una para probarla. Todas tienen datos de ejemplo y funcionan desde el celular, sin instalar nada.</p>
+  <p class="brand">Demos para gastronomía</p>
+  <h1>Herramientas para que tu local trabaje más tranquilo</h1>
+  <p class="lead">Tres apps listas para probar desde el celular o la compu, sin instalar nada y con datos de ejemplo.</p>
+  <div class="any" id="any">
+    <strong>Las tres sirven para cualquier local gastronómico</strong>
+    <ul class="rubros" aria-label="Rubros">
+      <li>Restaurantes</li><li>Bares y cervecerías</li><li>Cafeterías</li><li>Pastelerías</li><li>Panaderías</li><li>Pizzerías</li><li>Heladerías</li><li>Rotiserías</li><li>Food trucks</li><li>Viandas</li>
+    </ul>
+  </div>
 </div></header>
 
 <main class="wrap">
-  <div class="grid">
-    <a class="app" href="carta/">
-      <div class="ico" style="background:#fbe8cf;color:#9a5a12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
-      <span class="tag">Restaurante</span>
-      <h2>Carta virtual con reservas</h2>
-      <p>La carta en el celular del cliente, con precios, alérgenos y pedidos por WhatsApp.</p>
+  <ol class="steps" id="steps" aria-label="Cómo probarlas">
+    <li><div><b>Elegí una demo</b><span>Tocá la tarjeta de la herramienta que te interesa.</span></div></li>
+    <li><div><b>Activá «Modo explicación»</b><span>Es el botón amarillo de arriba a la derecha: te muestra para qué sirve cada cosa.</span></div></li>
+    <li><div><b>Probá sin miedo</b><span>Cargá, borrá, tocá todo. Nada se rompe y podés volver a los datos de ejemplo.</span></div></li>
+  </ol>
+
+  <h2 class="sec">Elegí qué querés probar</h2>
+  <div class="grid" id="apps">
+    <a class="app" href="carta/" id="app-carta">
+      <div class="top"><div class="ico" style="background:#fbe8cf;color:#9a5a12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+      <h3>Carta virtual con reservas</h3></div>
+      <p class="qs">Para vender más y atender mejor.</p>
+      <p>Tus clientes ven la carta en su celular, piden por WhatsApp y reservan mesa solos.</p>
       <ul><li>Español, inglés y portugués</li><li>Reservas que revisan si hay lugar</li><li>QR por mesa para llamar al mozo</li></ul>
-      <span class="go">Ver la carta →</span>
+      <p class="para"><b>Ejemplo:</b> restaurante «Fogón del Lago». <b>Sirve igual para</b> bares, cafeterías, pizzerías, heladerías o cualquier local con carta.</p>
+      <span class="go">Probar la carta →</span>
     </a>
-    <a class="app" href="inventario/">
-      <div class="ico" style="background:#dfe8f3;color:#1e3557" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></div>
-      <span class="tag">Cafetería</span>
-      <h2>Control de stock</h2>
-      <p>El stock baja solo con cada venta y te avisa qué pedir antes de quedarte sin café o leche.</p>
+    <a class="app" href="inventario/" id="app-stock">
+      <div class="top"><div class="ico" style="background:#dfe8f3;color:#1e3557" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></div>
+      <h3>Control de stock</h3></div>
+      <p class="qs">Para no quedarte sin nada ni tirar plata.</p>
+      <p>El stock baja solo con cada venta y te avisa qué pedir antes de que falte.</p>
       <ul><li>Mínimos y días que te alcanza</li><li>Vencimientos y desperdicio en $</li><li>Pedido al proveedor por WhatsApp</li></ul>
-      <span class="go">Ver el inventario →</span>
+      <p class="para"><b>Ejemplo:</b> cafetería «Café Cerro Azul». <b>Sirve igual para</b> restaurantes, panaderías, heladerías o cualquier local que use insumos.</p>
+      <span class="go">Probar el stock →</span>
     </a>
-    <a class="app" href="costos/">
-      <div class="ico" style="background:#f6dde3;color:#8a2c45" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/></svg></div>
-      <span class="tag">Pastelería</span>
-      <h2>Costos y precios justos</h2>
-      <p>Cargás lo que pagás por los ingredientes y te dice a cuánto vender cada torta para ganar lo que querés.</p>
+    <a class="app" href="costos/" id="app-costos">
+      <div class="top"><div class="ico" style="background:#f6dde3;color:#8a2c45" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/></svg></div>
+      <h3>Costos y precios justos</h3></div>
+      <p class="qs">Para saber cuánto ganás con cada cosa.</p>
+      <p>Cargás lo que pagás por los ingredientes y te dice a cuánto vender para ganar lo que querés.</p>
       <ul><li>Costo por receta y por porción</li><li>Precio con IVA o monotributo</li><li>Presupuestos para encargos</li></ul>
-      <span class="go">Ver la calculadora →</span>
+      <p class="para"><b>Ejemplo:</b> pastelería «Dulce Sur». <b>Sirve igual para</b> rotiserías, pizzerías, restaurantes, viandas o cualquier local que cocine.</p>
+      <span class="go">Probar la calculadora →</span>
     </a>
   </div>
-  <p class="note">Son demos: lo que cargues se guarda solo en este navegador. La versión para tu local se adapta a tu marca, tus productos y tu forma de trabajar.</p>
+
+  <p class="note">Son demos: lo que cargues se guarda solo en este navegador. La versión para tu local se adapta a tu marca, tus productos y tu forma de trabajar, y las tres se pueden usar juntas o por separado.</p>
+
+  <div class="cta" id="cta">
+    <p><strong>¿Te sirve alguna?</strong> Contame qué tenés y te digo cuál te conviene y cuánto sale adaptarla a tu local.</p>
+    <a class="btn" href="https://wa.me/542944242906?text=Hola%20Fausto%2C%20vi%20las%20demos%20para%20gastronom%C3%ADa%20y%20quiero%20consultarte" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+  </div>
 </main>
 
 <footer><div class="wrap">
   <span class="muted">Propiedad de Cordobes Fausto · F-C Web Studio</span>
-  <a class="btn" href="https://wa.me/542944242906?text=Hola%20Fausto%2C%20vi%20las%20demos%20para%20gastronom%C3%ADa%20y%20quiero%20consultarte" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+  <a class="btn" href="https://wa.me/542944242906?text=Hola%20Fausto%2C%20vi%20las%20demos%20para%20gastronom%C3%ADa%20y%20quiero%20consultarte" target="_blank" rel="noopener">WhatsApp</a>
 </div></footer>
+
+<script src="guia.js"></script>
+<script>
+Guia.init({
+  app:'inicio',
+  getScreen:()=> 'inicio',
+  screens:{ inicio:{ nombre:'Inicio', pasos:[
+    {t:'Bienvenido a las demos', txt:'Acá tenés tres herramientas para locales gastronómicos. Este modo te va mostrando qué es cada cosa. Podés salir cuando quieras con el botón de arriba.', porque:'Así entendés en un par de minutos qué te resuelve cada app, sin leer manuales.'},
+    {sel:'#any', t:'Sirven para cualquier rubro', txt:'Cada demo usa un local de ejemplo (un restaurante, una cafetería y una pastelería), pero las tres se adaptan a cualquier local: bar, pizzería, heladería, rotisería, panadería, food truck…', porque:'Lo que cambia entre rubros son los productos y los nombres; el problema (vender, controlar stock, poner bien los precios) es el mismo.'},
+    {sel:'#app-carta', t:'Carta virtual con reservas', txt:'Es lo que ve tu cliente: la carta en su celular, en tres idiomas, con pedidos y reservas por WhatsApp. Adentro hay un panel para el dueño.', porque:'Menos tiempo atendiendo el teléfono, menos errores en los pedidos y una carta que se actualiza en segundos.'},
+    {sel:'#app-stock', t:'Control de stock', txt:'Cada venta descuenta sola los insumos y la app te dice qué te falta, qué vence y qué pedirle a cada proveedor.', porque:'Evita quedarte sin un insumo clave en plena hora pico y te muestra cuánta plata se va en desperdicio.'},
+    {sel:'#app-costos', t:'Costos y precios justos', txt:'Cargás lo que pagás por cada ingrediente y la app calcula el costo de cada producto y a cuánto venderlo, con impuestos y comisiones.', porque:'Con la inflación es fácil vender a pérdida sin darte cuenta. Acá lo ves con un semáforo.'},
+    {sel:'#cta', t:'¿Te interesa?', txt:'Escribime por WhatsApp y vemos cuál te conviene. La versión real lleva tu marca y tus productos.', porque:'Cada local trabaja distinto: la app se ajusta a tu forma de trabajar, no al revés.'}
+  ]}}
+});
+</script>
 </body>
 </html>

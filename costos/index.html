@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Costo Justo — Costos y precios para tu emprendimiento (demo)</title>
+<title>Costo Justo — Costos y precios para locales gastronómicos (demo)</title>
 <meta name="description" content="Demo: calculá el costo real de tus recetas y productos y el precio justo con IVA, monotributo, comisiones y tu tiempo.">
 <meta name="theme-color" content="#3b2418">
 <style>
@@ -121,12 +121,12 @@ footer.site .wrap{display:flex;gap:1rem;align-items:center;justify-content:space
 </style>
 </head>
 <body>
-<div style="background:#111;padding:.35rem 1rem;font:600 .9rem system-ui,sans-serif"><a href="../" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">← Todas las demos</a></div>
+<div class="fc-bar no-print"><div class="fc-bar-in"><a class="fc-back" href="../">← Todas las demos</a><button class="fc-help" id="fcHelp" type="button" aria-pressed="false">Modo explicación</button></div></div>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="top">
   <div class="wrap">
     <div class="brand">Costo Justo<small id="bizName">Dulce Sur Pastelería</small></div>
-    <span class="demo-badge">Demo con datos de ejemplo</span>
+    <span class="demo-badge">Demo · sirve para cualquier local gastronómico</span>
   </div>
 </header>
 <nav class="tabs" aria-label="Secciones">
@@ -1117,6 +1117,67 @@ load();
 $('#bizName').textContent=S.config.negocio;
 const start=(location.hash||'#inicio').slice(1);
 showTab(['inicio','insumos','recetas','precio','fijos','produccion','presupuestos','ajustes'].includes(start)?start:'inicio');
+</script>
+<script src="../guia.js"></script>
+<script>
+Guia.init({
+  app:'costos',
+  topOffset:72,
+  getScreen:()=>{ const b=document.querySelector('nav.tabs [aria-selected=true]'); return b?b.dataset.tab:'inicio'; },
+  screens:{
+    inicio:{nombre:'Inicio',pasos:[
+      {t:'Costo Justo: costos y precios',txt:'El ejemplo es una pastelería, pero sirve igual para rotiserías, pizzerías, restaurantes, cafeterías, viandas o cualquier local que cocine lo que vende.',porque:'Con precios que cambian todo el tiempo, es fácil vender a pérdida sin darte cuenta. Acá lo ves con un semáforo.'},
+      {sel:'nav.tabs',t:'Secciones',txt:'Conviene seguir este orden: Insumos → Recetas → Precio. Gastos, producción y presupuestos suman cuando ya tenés eso cargado.',porque:'Con los ingredientes y las recetas, todo lo demás se calcula solo.'},
+      {sel:'#kpis',t:'Resumen',txt:'Los números clave de tu negocio.',porque:'Sabés cómo venís sin hacer cuentas.'},
+      {sel:'.card:has(#alertas)',t:'Alertas: cuánto subir',txt:'Los productos que te dejan menos de lo que querés ganar, ordenados por cuánta plata perdés por mes, con el precio que te conviene.',porque:'Sabés qué corregir primero.'},
+      {sel:'#btnApplyAll',t:'Aplicar los precios sugeridos',txt:'Actualiza los precios de las alertas. Nunca cambia nada sin que lo confirmes.',porque:'Ponés todo al día en un paso.'},
+      {sel:'.card:has(#tablaGeneral)',t:'Todos tus productos',txt:'Costo, precio, margen y semáforo de cada producto. Tocá un encabezado para ordenar.',porque:'Ves de una qué te deja plata y qué no.'},
+      {sel:'.card:has(#quad)',t:'Ingeniería de menú',txt:'Cruza cuánto se vende cada producto con cuánta plata deja, y te dice qué hacer con cada grupo.',porque:'Lo que más se vende no siempre es lo que más te conviene.'}
+    ]},
+    insumos:{nombre:'Insumos',pasos:[
+      {sel:'#btnNewInsumo',t:'Agregar insumo',txt:'Lo cargás tal como lo comprás (bolsa de 1 kg, docena, rollo). La app hace la cuenta por gramo, mililitro o unidad.',porque:'No tenés que hacer cuentas: copiás el precio del ticket y listo.'},
+      {sel:'#btnMass',t:'Subir precios de golpe',txt:'Aumenta un porcentaje el precio de todos los insumos o de una categoría.',porque:'Cuando el proveedor aumenta, actualizás todo en un paso.'},
+      {sel:'#btnPasteList',t:'Pegar lista del proveedor',txt:'Pegás la lista de precios que te mandan y se actualizan los insumos.',porque:'Te ahorrás cargar precio por precio.'},
+      {sel:'#tablaInsumos',t:'Tus insumos',txt:'Precio de compra y costo por unidad de cada insumo.',porque:'Es la base de todos los cálculos: si esto está al día, tus precios también.'}
+    ]},
+    recetas:{nombre:'Recetas',pasos:[
+      {sel:'#btnNewProducto',t:'Nuevo producto',txt:'Lo que vendés: ingredientes, cuánto rinde, en cuántas porciones se corta, tiempo de trabajo y uso del horno.',porque:'El costo incluye todo, no solo la harina y el azúcar.'},
+      {sel:'#btnNewPrep',t:'Nueva preparación',txt:'Rellenos, masas o cremas que se usan dentro de varios productos.',porque:'Si sube la manteca, se actualizan solos todos los productos que la usan.'},
+      {sel:'#listaRecetas',t:'Tus recetas',txt:'Cada una con su costo total y por porción.',porque:'Sabés exactamente cuánto te cuesta cada porción que servís.'}
+    ]},
+    precio:{nombre:'Calculadora de precio',pasos:[
+      {sel:'#pcProducto',t:'Producto',txt:'Elegí qué querés calcular.',porque:''},
+      {sel:'#pcCanal',t:'Canal de venta',txt:'Mostrador, delivery, apps de pedidos… Cada canal tiene su comisión, que cargás en Ajustes.',porque:'Vender por una app con comisión al mismo precio que en el mostrador te puede dejar a pérdida.'},
+      {sel:'#pcMargen',t:'Margen que querés ganar',txt:'El porcentaje del precio que querés que te quede de ganancia.',porque:'El precio sale de lo que querés ganar, no de mirar a la competencia.'},
+      {sel:'.card:has(#pcSugerido)',t:'Precio sugerido',txt:'El precio final con IVA, Ingresos Brutos y comisión, redondeado hacia arriba. En «¿De dónde sale este número?» está la cuenta paso a paso.',porque:'Ves cuánto va para impuestos, cuánto para la comisión y cuánto te queda a vos.'},
+      {sel:'#pcMiPrecio',t:'Mi precio',txt:'La cuenta al revés: escribís a cuánto lo vendés y te dice cuánto ganás de verdad.',porque:'Sirve para revisar tus precios actuales antes de cambiarlos.'},
+      {sel:'.card:has(#simResultado)',t:'Simulador «¿qué pasa si…?»',txt:'Probá qué pasa si subís precios, si aumenta un insumo o si cambia lo que vale tu hora. No cambia nada hasta que lo confirmes.',porque:'Decidís con números antes de que pase, no después.'}
+    ]},
+    fijos:{nombre:'Gastos del mes',pasos:[
+      {sel:'.card:has(#pie)',t:'¿En qué se va la plata?',txt:'Tus gastos del mes por categoría en un gráfico.',porque:'Ves cuál es el gasto que más pesa.'},
+      {sel:'.card:has(#listaGastos)',t:'Tus gastos',txt:'Alquiler, luz, sueldos, tu propio sueldo… lo que pagás todos los meses.',porque:'Si no los contás, el precio no cubre lo que cuesta tener el local abierto.'},
+      {sel:'#equilibrio',t:'Para no perder',txt:'Cuánto tenés que vender por mes para cubrir todos los gastos.',porque:'Es tu meta mínima de ventas.'},
+      {sel:'.card:has(#resumenMes)',t:'Resumen del mes',txt:'Ventas, costos, gastos y lo que te queda, con las ventas cargadas y los pedidos entregados.',porque:'Sabés si el mes cerró con ganancia.'}
+    ]},
+    produccion:{nombre:'Producción',pasos:[
+      {sel:'.card:has(#prodItems)',t:'¿Qué vas a hacer?',txt:'Cargás cuántas unidades vas a producir, o usás los pedidos de la semana.',porque:'Planificás la producción en base a lo que de verdad vas a vender.'},
+      {sel:'.card:has(#listaCompras)',t:'Lista de compras',txt:'Las cantidades justas de cada insumo y cuánto vas a gastar. Se manda por WhatsApp.',porque:'Comprás lo que necesitás, ni más ni menos.'}
+    ]},
+    presupuestos:{nombre:'Presupuestos y pedidos',pasos:[
+      {sel:'.card:has(#qItems)',t:'Nuevo presupuesto',txt:'Cliente, productos, extras, envío, seña y fecha de entrega. Abajo te muestra cuánto ganás con ese pedido.',porque:'Cotizás en minutos sin olvidarte de cobrar el envío o la decoración.'},
+      {sel:'#quotePreview',t:'Así lo ve tu cliente',txt:'La vista del presupuesto, lista para mandar o imprimir.',porque:'Un presupuesto prolijo da confianza y cierra más ventas.'},
+      {sel:'#qWa',t:'Mandar por WhatsApp',txt:'Abre WhatsApp con el presupuesto escrito.',porque:'Le llega al cliente al instante por donde ya te habla.'},
+      {sel:'#qToPedido',t:'El cliente aceptó',txt:'Pasa el presupuesto a la agenda de pedidos con un toque.',porque:'No se pierde ningún encargo ni se cruzan fechas.'},
+      {sel:'.card:has(#agenda)',t:'Agenda de pedidos',txt:'Los encargos ordenados por fecha de entrega. Si cobraste otro precio, lo cargás y la ganancia se recalcula.',porque:'Sabés qué tenés que entregar cada día y cuánto ganaste de verdad.'}
+    ]},
+    ajustes:{nombre:'Ajustes',pasos:[
+      {sel:'.card:has(#cfNombre)',t:'Tu negocio e impuestos',txt:'Monotributo o Responsable Inscripto, IVA, Ingresos Brutos, margen objetivo y a cuánto redondear.',porque:'El precio sugerido cambia según tu condición fiscal: con esto la cuenta es la tuya.'},
+      {sel:'.card:has(#cfHora)',t:'Tu tiempo, la luz y los canales',txt:'Cuánto vale tu hora, el precio del kWh, la comisión de cada canal y tus equipos (horno, batidora…).',porque:'Tu trabajo y la luz también son costo: si no los contás, regalás plata.'},
+      {sel:'.card:has(#cfAmarillo)',t:'Semáforo',txt:'Decidís cuándo un producto pasa de verde a amarillo.',porque:'La alerta se ajusta a lo que para vos es aceptable.'},
+      {sel:'.card:has(#btnExport)',t:'Tus datos',txt:'Descargá una copia de seguridad, restaurala o volvé a los datos de ejemplo.',porque:'Nunca perdés lo que cargaste.'}
+    ]}
+  }
+});
 </script>
 </body>
 </html>

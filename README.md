@@ -1,12 +1,24 @@
 # Demos para gastronomía — F-C Web Studio
 
-Una sola app con tres herramientas para locales gastronómicos. Al entrar se ven 3 íconos con una explicación corta; tocás uno y se abre esa demo. Todas tienen un botón «← Todas las demos» para volver.
+Una sola app con tres herramientas para locales gastronómicos. **Las tres sirven para cualquier rubro** (restaurante, bar, cafetería, pastelería, panadería, pizzería, heladería, rotisería, food truck, viandas): cada demo usa un local de ejemplo distinto, nada más.
 
-| Demo | Para quién | Qué hace |
+Al entrar se ven las 3 tarjetas con qué resuelve cada una y para qué rubros sirve; tocás una y se abre esa demo. Todas tienen arriba «← Todas las demos» para volver y el botón **Modo explicación**.
+
+| Demo | Local de ejemplo | Qué hace |
 |---|---|---|
 | [Carta virtual con reservas](carta/) | Restaurante | Carta en español, inglés y portugués; alérgenos y filtros; happy hour y menú del día; pedidos por WhatsApp; QR por mesa para llamar al mozo; **reservas** que muestran solo días y horarios con lugar y mandan la consulta por WhatsApp. |
 | [Control de stock](inventario/) | Cafetería | Descuento automático por venta, mínimos y alertas, vencimientos por lote, conteo ciego, desperdicio valorizado y pedido al proveedor por WhatsApp. |
 | [Costos y precios](costos/) | Pastelería | Costo por receta y porción, precio sugerido con IVA o monotributo, gastos fijos, producción y presupuestos. |
+
+## Modo explicación
+
+Botón grande arriba a la derecha en el inicio y en cada demo. Al activarlo:
+
+1. Arranca un **recorrido guiado** de la pantalla actual: resalta cada parte y explica qué hace y **por qué sirve**.
+2. Al terminar (o con «Saltar»), cada parte queda marcada con un **«?»** que se toca para ver su explicación.
+3. Al cambiar de pestaña, la primera vez arranca el recorrido de esa pantalla. «Ver recorrido» lo repite.
+
+El motor está en `guia.js` (compartido) y los textos de cada pantalla están al final de cada `index.html`, en `Guia.init({...})`. Se maneja con teclado (flechas, Esc) y respeta `prefers-reduced-motion`.
 
 ## Reservas (en la carta)
 

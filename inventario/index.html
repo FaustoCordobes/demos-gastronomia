@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stock Claro — Inventario para cafeterías (demo)</title>
-<meta name="description" content="Demo: control de stock para cafeterías. Descuento automático por venta, mínimos, vencimientos, conteo ciego, compras por WhatsApp y desperdicio.">
+<title>Stock Claro — Control de stock para locales gastronómicos (demo)</title>
+<meta name="description" content="Demo: control de stock para cualquier local gastronómico. Descuento automático por venta, mínimos, vencimientos, conteo ciego, compras por WhatsApp y desperdicio.">
 <meta name="theme-color" content="#1e3557">
 <style>
 :root{
@@ -80,10 +80,10 @@ body.empleado .owner-only{display:none!important}
 </style>
 </head>
 <body>
-<div style="background:#111;padding:.35rem 1rem;font:600 .9rem system-ui,sans-serif"><a href="../" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">← Todas las demos</a></div>
+<div class="fc-bar no-print"><div class="fc-bar-in"><a class="fc-back" href="../">← Todas las demos</a><button class="fc-help" id="fcHelp" type="button" aria-pressed="false">Modo explicación</button></div></div>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="top"><div class="wrap">
-  <div class="brand">Stock Claro<small>Café Cerro Azul · demo con datos de ejemplo</small></div>
+  <div class="brand">Stock Claro<small>Ejemplo: Café Cerro Azul · sirve para cualquier local gastronómico</small></div>
   <div class="role"><label for="rol" style="margin:0;font-weight:400;color:#dbe4f0">Usás la app como</label>
     <select id="rol"><option value="dueno">Dueño o encargado</option><option value="empleado">Empleado</option></select></div>
 </div></header>
@@ -168,7 +168,7 @@ body.empleado .owner-only{display:none!important}
 </main>
 
 <footer><div class="wrap"><span class="muted">Propiedad de Cordobes Fausto · F-C Web Studio</span>
-  <a class="btn accent" href="https://wa.me/542944242906?text=Hola%20Fausto%2C%20vi%20la%20demo%20de%20inventario%20para%20cafeter%C3%ADas%20y%20quiero%20consultarte" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></footer>
+  <a class="btn accent" href="https://wa.me/542944242906?text=Hola%20Fausto%2C%20vi%20la%20demo%20de%20control%20de%20stock%20y%20quiero%20consultarte" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></footer>
 
 <dialog id="dlg" aria-labelledby="dlgT"><form method="dialog" novalidate>
   <div class="dh"><h2 id="dlgT" style="margin:0;flex:1;font-size:1.1rem"></h2><button class="btn small" value="x" formnovalidate>Cerrar</button></div>
@@ -400,6 +400,56 @@ $('#csv').onclick=()=>{ const rows=[['fecha','tipo','insumo','cantidad','unidad'
 $('#reset').onclick=()=>{ if(confirm('¿Borrar los cambios y volver a los datos de ejemplo?')){ S=seed(); save(); render(); } };
 
 showTab((location.hash||'').slice(1)&&['inicio','ventas','stock','compras','vencimientos','conteo','desperdicio','movimientos'].includes(location.hash.slice(1))?location.hash.slice(1):'inicio');
+</script>
+<script src="../guia.js"></script>
+<script>
+Guia.init({
+  app:'stock',
+  topOffset:72,
+  getScreen:()=>{ const b=document.querySelector('nav.tabs [aria-selected=true]'); return b?b.dataset.tab:'inicio'; },
+  screens:{
+    inicio:{nombre:'Inicio',pasos:[
+      {t:'Stock Claro: control de stock',txt:'El ejemplo es una cafetería, pero sirve igual para restaurantes, bares, panaderías, heladerías o cualquier local que use insumos.',porque:'Te avisa qué falta y qué vence antes de que sea un problema, y te muestra cuánta plata se pierde.'},
+      {sel:'.role',t:'Dueño o empleado',txt:'Cambiá para ver la app como la ve cada uno. El empleado no ve costos ni montos en pesos.',porque:'Tu equipo carga ventas, compras y conteos sin ver números que no le corresponden.'},
+      {sel:'nav.tabs',t:'Secciones',txt:'Inicio, ventas, stock, compras, vencimientos, conteo, desperdicio y movimientos. En el celular se deslizan de costado.',porque:'Cada tarea del día tiene su lugar y nada queda mezclado.'},
+      {sel:'#kpis',t:'Resumen del día',txt:'Los números más importantes de un vistazo.',porque:'Abrís la app y en dos segundos sabés si hay algo urgente.'},
+      {sel:'.card:has(#hPedir)',t:'Para pedir',txt:'Los insumos bajo el mínimo o que no te alcanzan para los próximos días. «Armar pedido» lo arma por proveedor.',porque:'Te enterás antes de quedarte sin, no cuando ya falta.'},
+      {sel:'.card:has(#hVence)',t:'Por vencer',txt:'Lo que vence pronto, para usarlo primero o ponerlo en promo.',porque:'Lo que vence y se tira es plata perdida.'}
+    ]},
+    ventas:{nombre:'Ventas del día',pasos:[
+      {sel:'#pos',t:'Botones de venta',txt:'Cada toque registra una venta y descuenta solos los insumos de su receta (café, leche, vaso, tapa…). En la versión real esto viene directo de la caja.',porque:'El stock se mantiene al día sin que nadie cuente a mano.'},
+      {sel:'.card:has(#ventasHoy)',t:'Vendido hoy',txt:'Lo que se vendió en el día.',porque:'Ves qué sale más y a qué hora.'},
+      {sel:'#undoSale',t:'Deshacer',txt:'Si tocaste mal, vuelve atrás la última venta y devuelve los insumos al stock.',porque:'Un error de dedo no te arruina el stock.'}
+    ]},
+    stock:{nombre:'Stock',pasos:[
+      {sel:'#tStock',t:'Tu stock',txt:'Cuánto hay de cada insumo, el mínimo, el estado (Bien / Pedir pronto / Bajo el mínimo) y para cuántos días te alcanza según lo que gastaste en la última semana.',porque:'Ves de un vistazo qué es urgente y qué puede esperar.'},
+      {sel:'#qStock',t:'Buscar insumo',txt:'Filtra la tabla por nombre.',porque:'Con muchos insumos, encontrás uno en segundos.'},
+      {sel:'#newIns',t:'Agregar insumo',txt:'Solo para el dueño: nombre, unidad, mínimo, proveedor y precio.',porque:'Ajustás la app a lo que usa tu local.'}
+    ]},
+    compras:{nombre:'Compras',pasos:[
+      {sel:'#sugerencias',t:'Pedido sugerido por proveedor',txt:'Calcula cuánto pedir para llegar al stock ideal, redondeado al paquete que vende cada proveedor. Se manda por WhatsApp y, cuando llega, cargás cantidad, precio y vencimiento.',porque:'No te olvidás de nada, no comprás de más y el proveedor recibe un pedido claro.'}
+    ]},
+    vencimientos:{nombre:'Vencimientos',pasos:[
+      {sel:'#tVence',t:'Lotes y vencimientos',txt:'Cada compra de frescos entra con su fecha. Las ventas usan primero lo que vence antes.',porque:'Rotás bien la mercadería y tirás menos.'}
+    ]},
+    conteo:{nombre:'Conteo físico',pasos:[
+      {sel:'#cCat',t:'Qué contar',txt:'Elegí una zona o categoría para contar de a partes.',porque:'Contar todo de una vez es pesado; de a partes se hace en minutos.'},
+      {sel:'#tConteo',t:'Conteo ciego',txt:'Anotás lo que hay. Si entrás como empleado, no ves lo que «debería» haber.',porque:'Así el número es real y no copiado del sistema.'},
+      {sel:'#guardarConteo',t:'Guardar conteo',txt:'Guarda lo contado. Si lo hizo un empleado, queda esperando la aprobación del dueño.',porque:'Nadie cambia el stock sin que quede registro.'},
+      {sel:'#pendientes',t:'Aprobación del dueño',txt:'El dueño ve cada diferencia en cantidad y en pesos, y la aprueba.',porque:'Detectás faltantes o errores de carga y sabés cuánto te cuestan.'}
+    ]},
+    desperdicio:{nombre:'Desperdicio',pasos:[
+      {sel:'.card:has(#dIns)',t:'Registrar desperdicio',txt:'Insumo, cantidad y motivo: se venció, se cayó, mal preparado, devolución o degustación.',porque:'Sabés dónde se pierde la plata y lo podés corregir.'},
+      {sel:'.card:has(#dResumen)',t:'Este mes',txt:'Cuánto se tiró en el mes, en pesos y por motivo.',porque:'Un número concreto ayuda a que todo el equipo cuide más.'}
+    ]},
+    movimientos:{nombre:'Movimientos',pasos:[
+      {sel:'#tMov',t:'Historial',txt:'Todo lo que entró y salió, con fecha, quién lo hizo y por qué.',porque:'Si algo no cierra, encontrás qué pasó.'},
+      {sel:'#mTipo',t:'Filtrar',txt:'Mostrá solo compras, ventas, desperdicio o ajustes.',porque:'Vas directo a lo que querés revisar.'},
+      {sel:'#csv',t:'Descargar CSV',txt:'Baja los movimientos para abrirlos en Excel o mandárselos al contador.',porque:'Tus datos son tuyos y los podés usar donde quieras.'},
+      {sel:'#reset',t:'Volver a los datos de ejemplo',txt:'Solo en la demo: deja todo como al principio.',porque:'Podés probar todo sin miedo.'}
+    ]}
+  }
+});
 </script>
 </body>
 </html>

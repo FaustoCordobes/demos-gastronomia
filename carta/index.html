@@ -145,10 +145,10 @@ th{font-size:.85rem;color:var(--ink-2)}
 </style>
 </head>
 <body>
-<div style="background:#111;padding:.35rem 1rem;font:600 .9rem system-ui,sans-serif"><a href="../" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">← Todas las demos</a></div>
+<div class="fc-bar no-print"><div class="fc-bar-in"><a class="fc-back" href="../">← Todas las demos</a><button class="fc-help" id="fcHelp" type="button" aria-pressed="false">Modo explicación</button></div></div>
 <a class="skip" href="#menu">Saltar a la carta</a>
 <div class="demo-bar no-print"><div class="wrap">
-  <strong>Demo</strong>
+  <strong>Demo · restaurante de ejemplo, sirve para cualquier local</strong>
   <label for="demoMesa" style="margin:0;font-weight:400">Simular mesa:</label>
   <select id="demoMesa"><option value="">Sin mesa (desde casa)</option></select>
   <label for="demoHora" style="margin:0;font-weight:400">Hora:</label>
@@ -619,6 +619,69 @@ window.addEventListener('storage',e=>{ if(e.key!==KEY) return; try{ S=JSON.parse
 if(location.hash==='#local'){ document.body.classList.add('local'); renderPanel(); }
 renderCarta();
 setInterval(()=>{ if(!document.body.classList.contains('local')) { const y=scrollY; renderCarta(); scrollTo(0,y);} },60000);
+</script>
+<script src="../guia.js"></script>
+<script>
+Guia.init({
+  app:'carta',
+  topOffset:76,
+  avoidBottom:'#cartbar:not(.hidden)',
+  getScreen:()=>{
+    if(!document.body.classList.contains('local')) return 'carta';
+    const b=document.querySelector('.ptabs [aria-selected=true]');
+    return 'p-'+(b?b.dataset.p:'llamados');
+  },
+  screens:{
+    carta:{nombre:'Carta del cliente',pasos:[
+      {t:'Carta virtual con reservas',txt:'Así ve la carta tu cliente cuando escanea el QR de la mesa o entra desde Instagram o Google. El ejemplo es un restaurante, pero sirve igual para bares, cafeterías, pizzerías, heladerías o cualquier local con carta.',porque:'Una carta en el celular se cambia en segundos, no hay que reimprimirla y cada cliente la lee en su idioma.'},
+      {sel:'.demo-bar',t:'Barra de demo',txt:'Solo existe en la demo. Elegí una mesa para ver lo que aparece cuando el cliente escanea el QR de su mesa, o cambiá la hora para ver el happy hour en acción.',porque:'Te deja probar en un minuto situaciones que en el local pasan a distintas horas.'},
+      {sel:'.resv-band',t:'Reservar mesa',txt:'El cliente elige cuántas personas, el día y el horario. Solo ve los días que abrís y los horarios con lugar. Los grupos grandes van directo a WhatsApp.',porque:'No te sobrevenden el salón, no atendés el teléfono en plena hora pico y la reserva te llega por escrito.'},
+      {sel:'.lang',t:'Tres idiomas',txt:'Español, inglés y portugués. La carta detecta el idioma del teléfono y el cliente lo puede cambiar acá.',porque:'Los turistas piden sin miedo a equivocarse, y a vos el pedido te llega siempre en español.'},
+      {sel:'#status',t:'Abierto o cerrado',txt:'Muestra si el local está abierto según el horario que cargás en el panel.',porque:'Evita pedidos y consultas fuera de horario.'},
+      {sel:'nav.cats',t:'Categorías',txt:'Llevan directo a entradas, principales, postres o bebidas. La barra queda fija arriba mientras bajás.',porque:'En el celular nadie quiere bajar toda la carta para encontrar el postre.'},
+      {sel:'#q',t:'Buscador',txt:'Busca platos por nombre o ingrediente.',porque:'El cliente encuentra lo que quiere en segundos.'},
+      {sel:'#chips',t:'Filtros por dieta',txt:'Sin TACC, vegetariano, vegano, sin lactosa y picante. Al tocar uno, quedan solo los platos que cumplen.',porque:'Las personas con restricciones eligen tranquilas y el mozo no tiene que repasar la carta plato por plato.'},
+      {sel:'#cur',t:'Precio en otra moneda',txt:'Muestra al lado del precio en pesos una referencia en dólares o reales, según la cotización que cargás vos.',porque:'Al turista le cuesta hacer la cuenta en pesos; con la referencia decide más rápido.'},
+      {sel:'#banners',t:'Promos del momento',txt:'El happy hour baja los precios solo en el horario que elijas, y el menú del día aparece arriba con su botón para agregarlo.',porque:'Promocionás en el momento justo sin cambiar carteles ni acordarte de nada.'},
+      {sel:'#sections .item',t:'Cada plato',txt:'Nombre, descripción, precio, etiquetas (recomendado, sin TACC…) y alérgenos. Con «Agregar» va al pedido. Si se terminó, se ve como «sin stock».',porque:'Información clara: menos preguntas al mozo y menos errores en la cocina.'},
+      {sel:'#legend',t:'Leyenda de alérgenos',txt:'Explica qué significa cada símbolo de alérgeno.',porque:'El cliente con alergias no tiene que adivinar.'},
+      {sel:'#mesaBar',t:'Botones de la mesa',txt:'Aparecen solo si el cliente entró por el QR de una mesa: «Llamar al mozo» y «Pedir la cuenta» (eligiendo cómo paga).',porque:'El mozo sabe qué mesa lo necesita, sin que tengan que levantar la mano.'},
+      {sel:'#cartbar',t:'Tu pedido',txt:'Muestra lo que agregaste y el total. Se elige mesa, retiro o envío y se manda por WhatsApp; al local le llega siempre en español.',porque:'El pedido llega escrito y completo: se terminan los malentendidos por teléfono.'},
+      {sel:'#btnReview',t:'Reseñas en Google',txt:'Lleva al cliente directo a dejar su reseña.',porque:'Más reseñas buenas = más gente que te encuentra en Google Maps.'},
+      {sel:'#toLocal',t:'Panel del local',txt:'Es la parte del dueño: llamados de las mesas, reservas, precios, promos, QR y datos del local. Tocalo para verlo.',porque:'Cambiás la carta vos mismo desde el celular, sin depender de nadie.'}
+    ]},
+    'p-llamados':{nombre:'Panel · Llamados',pasos:[
+      {t:'Panel del local',txt:'Esto lo ve solo el dueño o el encargado. En la versión real entra con usuario y contraseña y los avisos llegan al celular del mozo al instante.',porque:'Todo el local se maneja desde un celular, sin instalar nada.'},
+      {sel:'.ptabs',t:'Secciones del panel',txt:'Llamados, reservas, platos y precios, promos, QR y datos del local. El número entre paréntesis indica cuántas cosas esperan respuesta.',porque:'De un vistazo sabés si hay algo pendiente.'},
+      {sel:'#p-llamados .card',t:'Llamados de las mesas',txt:'Cuando una mesa toca «Llamar al mozo» o «Pedir la cuenta», aparece acá con la hora, la forma de pago y el idioma del cliente. «Atendido» lo marca como resuelto.',porque:'Ninguna mesa queda esperando y sabés de antemano si el cliente habla otro idioma.'},
+      {sel:'#toCarta',t:'Volver a la carta',txt:'Vuelve a la vista del cliente.',porque:'Así ves al instante cómo queda cada cambio.'}
+    ]},
+    'p-reservas':{nombre:'Panel · Reservas',pasos:[
+      {sel:'#p-reservas .card:first-child',t:'Próximas reservas',txt:'Agrupadas por día, con el total de personas. «Confirmar» o «No hay lugar» abren WhatsApp con el mensaje ya escrito para el cliente, en su idioma.',porque:'Respondés en segundos y el cliente queda con la confirmación por escrito.'},
+      {sel:'#p-reservas .card:nth-of-type(2)',t:'Cómo se reserva',txt:'Días que abrís, horarios, lugares por horario, grupo máximo y con cuántos días de anticipación se puede reservar.',porque:'La carta solo ofrece lo que de verdad podés atender.'}
+    ]},
+    'p-platos':{nombre:'Panel · Platos y precios',pasos:[
+      {sel:'#p-platos table',t:'Precios y disponibilidad',txt:'Cambiás el precio, marcás un plato «sin stock», «recomendado» o si entra en el happy hour. Se ve al instante en la carta, en los tres idiomas.',porque:'Si se termina un plato a mitad del servicio, lo sacás en un toque y nadie lo pide.'},
+      {sel:'#subirTodo',t:'Subir todo un %',txt:'Aumenta todos los precios el porcentaje que digas y los redondea a $100.',porque:'Con la inflación, actualizar la carta entera lleva un segundo y no una tarde.'},
+      {sel:'#resetDemo',t:'Volver a los datos de ejemplo',txt:'Solo en la demo: deja todo como al principio.',porque:'Podés probar todo sin miedo a romper nada.'}
+    ]},
+    'p-promos':{nombre:'Panel · Promos',pasos:[
+      {sel:'#p-promos .card:first-child',t:'Happy hour',txt:'Elegís desde y hasta qué hora y el descuento. Los platos marcados cambian de precio solos en ese horario.',porque:'Llenás las horas flojas sin acordarte de cambiar nada.'},
+      {sel:'#p-promos .card:nth-of-type(2)',t:'Menú del día',txt:'Precio y qué incluye, en los tres idiomas. Aparece arriba de todo en la carta, con botón para agregarlo.',porque:'Es lo primero que ve el cliente y lo pide con un toque.'}
+    ]},
+    'p-qr':{nombre:'Panel · QR por mesa',pasos:[
+      {sel:'#p-qr .card',t:'QR por mesa',txt:'Elegís cuántas mesas tenés y se generan los QR listos para imprimir.',porque:'No necesitás ninguna página externa ni pagar por los QR.'},
+      {sel:'.qr-card',t:'Cada QR',txt:'Abre la carta con el número de mesa ya puesto, para pedir, llamar al mozo o pedir la cuenta.',porque:'Los llamados y pedidos llegan con la mesa correcta, sin preguntar.'}
+    ]},
+    'p-datos':{nombre:'Panel · Datos del local',pasos:[
+      {sel:'#dWa',t:'WhatsApp de pedidos',txt:'El número al que llegan pedidos y reservas.',porque:'Usás el WhatsApp que ya tenés, sin aprender otro sistema.'},
+      {sel:'#dAbre',t:'Horario',txt:'Con esto la carta muestra «abierto» o «cerrado».',porque:'El cliente sabe si lo pueden atender antes de pedir.'},
+      {sel:'#dEnv',t:'Envío',txt:'Costo del envío y compra mínima para enviar.',porque:'El total que ve el cliente ya incluye el envío: no hay sorpresas.'},
+      {sel:'#dUsd',t:'Cotizaciones',txt:'Valor del dólar y del real para la referencia de precios. Cargá las del día.',porque:'Los turistas ven precios que entienden.'},
+      {sel:'#dRev',t:'Link de reseñas',txt:'El link de Google donde los clientes dejan su reseña.',porque:'Cada cliente contento puede ayudarte a conseguir el próximo.'}
+    ]}
+  }
+});
 </script>
 </body>
 </html>
