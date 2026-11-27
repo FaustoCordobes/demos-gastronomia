@@ -42,6 +42,14 @@ a.app ul{margin:0;padding-left:1.15rem;color:var(--ink-2);font-size:.95rem}
 .para b{color:var(--ink)}
 .go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:48px;border-radius:12px;background:var(--green);color:#fff;font-weight:800}
 a.app:hover .go{background:#2e4a3d}
+.custom{display:flex;gap:.8rem;align-items:flex-start;background:#fff8ea;border:1px solid #f0d9a8;border-radius:14px;padding:.9rem 1rem;margin:0 0 1.2rem}
+.custom .ck{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#1f1a12;font-weight:900}
+.custom p{margin:0;color:var(--ink-2)}.custom b{color:var(--ink)}
+a.app.idea{border:2px dashed #d8c7a6;background:#fffdf8}
+a.app.idea:hover{border-color:var(--copper)}
+a.app.idea .go{background:var(--copper)}
+a.app.idea:hover .go{background:#a85a24}
+@media (min-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .note{margin-top:1.8rem;color:var(--ink-2);font-size:.95rem;max-width:72ch}
 .cta{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem}
 .cta p{margin:0;max-width:52ch}
@@ -80,6 +88,8 @@ footer .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-betw
   </ol>
 
   <h2 class="sec">Elegí qué querés probar</h2>
+  <div class="custom" id="custom"><span class="ck" aria-hidden="true">✓</span>
+    <p><b>Todas se adaptan a tu local.</b> Se pueden sumar, quitar o cambiar funciones, y llevan tu nombre, tus colores y tus productos. Las demos muestran un ejemplo, no un paquete cerrado.</p></div>
   <div class="grid" id="apps">
     <a class="app" href="carta/" id="app-carta">
       <div class="top"><div class="ico" style="background:#fbe8cf;color:#9a5a12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
@@ -108,12 +118,20 @@ footer .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-betw
       <p class="para"><b>Ejemplo:</b> pastelería «Dulce Sur». <b>Sirve igual para</b> rotiserías, pizzerías, restaurantes, viandas o cualquier local que cocine.</p>
       <span class="go">Probar la calculadora →</span>
     </a>
+    <a class="app idea" href="https://wa.me/542944242906?text=Hola%20Fausto%2C%20tengo%20una%20idea%20para%20mi%20local%3A%20" target="_blank" rel="noopener" id="app-idea">
+      <div class="top"><div class="ico" style="background:#fff0cc;color:#8a5a00" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></div>
+      <h3>¿Tenés otra idea para tu local?</h3></div>
+      <p class="qs">Contame y la creamos juntos.</p>
+      <p>Si hay algo que te complica el día a día y no está acá, lo podemos armar a tu medida.</p>
+      <ul><li>Comandas para la cocina</li><li>Lista de espera cuando el local está lleno</li><li>Tarjeta de sellos: «el 10.º café gratis»</li><li>…o lo que se te ocurra</li></ul>
+      <span class="go">Contarte mi idea por WhatsApp →</span>
+    </a>
   </div>
 
   <p class="note">Son demos: lo que cargues se guarda solo en este navegador. La versión para tu local se adapta a tu marca, tus productos y tu forma de trabajar, y las tres se pueden usar juntas o por separado.</p>
 
   <div class="cta" id="cta">
-    <p><strong>¿Te sirve alguna?</strong> Contame qué tenés y te digo cuál te conviene y cuánto sale adaptarla a tu local.</p>
+    <p><strong>¿Te sirve alguna?</strong> Contame qué tenés y te digo cuál te conviene, qué le sumaríamos o quitaríamos y cuánto sale adaptarla a tu local.</p>
     <a class="btn" href="https://wa.me/542944242906?text=Hola%20Fausto%2C%20vi%20las%20demos%20para%20gastronom%C3%ADa%20y%20quiero%20consultarte" target="_blank" rel="noopener">Consultar por WhatsApp</a>
   </div>
 </main>
@@ -131,9 +149,11 @@ Guia.init({
   screens:{ inicio:{ nombre:'Inicio', pasos:[
     {t:'Bienvenido a las demos', txt:'Acá tenés tres herramientas para locales gastronómicos. Este modo te va mostrando qué es cada cosa. Podés salir cuando quieras con el botón de arriba.', porque:'Así entendés en un par de minutos qué te resuelve cada app, sin leer manuales.'},
     {sel:'#any', t:'Sirven para cualquier rubro', txt:'Cada demo usa un local de ejemplo (un restaurante, una cafetería y una pastelería), pero las tres se adaptan a cualquier local: bar, pizzería, heladería, rotisería, panadería, food truck…', porque:'Lo que cambia entre rubros son los productos y los nombres; el problema (vender, controlar stock, poner bien los precios) es el mismo.'},
+    {sel:'#custom',t:'Todo se puede adaptar',txt:'Ninguna app es un paquete cerrado: se suman, se quitan o se cambian funciones, y llevan tu marca y tus productos.',porque:'Pagás por lo que de verdad usás y la app se ajusta a cómo trabajás vos.'},
     {sel:'#app-carta', t:'Carta virtual con reservas', txt:'Es lo que ve tu cliente: la carta en su celular, en tres idiomas, con pedidos y reservas por WhatsApp. Adentro hay un panel para el dueño.', porque:'Menos tiempo atendiendo el teléfono, menos errores en los pedidos y una carta que se actualiza en segundos.'},
     {sel:'#app-stock', t:'Control de stock', txt:'Cada venta descuenta sola los insumos y la app te dice qué te falta, qué vence y qué pedirle a cada proveedor.', porque:'Evita quedarte sin un insumo clave en plena hora pico y te muestra cuánta plata se va en desperdicio.'},
     {sel:'#app-costos', t:'Costos y precios justos', txt:'Cargás lo que pagás por cada ingrediente y la app calcula el costo de cada producto y a cuánto venderlo, con impuestos y comisiones.', porque:'Con la inflación es fácil vender a pérdida sin darte cuenta. Acá lo ves con un semáforo.'},
+    {sel:'#app-idea',t:'¿Tenés otra idea?',txt:'Si necesitás algo que no está en estas demos, contámelo por WhatsApp y lo armamos a medida.',porque:'Las mejores herramientas salen de los problemas reales de cada local.'},
     {sel:'#cta', t:'¿Te interesa?', txt:'Escribime por WhatsApp y vemos cuál te conviene. La versión real lleva tu marca y tus productos.', porque:'Cada local trabaja distinto: la app se ajusta a tu forma de trabajar, no al revés.'}
   ]}}
 });
