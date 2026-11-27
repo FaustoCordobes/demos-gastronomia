@@ -87,8 +87,15 @@ td.num,th.num{text-align:right;font-family:var(--font-num);white-space:nowrap}
 .breakdown .total{font-weight:800;border-top:1px solid var(--line);padding-top:.3rem}
 details.why{margin-top:.6rem}
 details.why summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px}
-.items-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:.4rem;align-items:end;margin-bottom:.4rem}
-@media (max-width:560px){.items-row{grid-template-columns:1fr 1fr;}.items-row .del{grid-column:span 2}}
+.items-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 130px 44px;grid-template-areas:"ing cant unit del";gap:.35rem .5rem;align-items:end;margin-bottom:.55rem;padding:.6rem .7rem .7rem;background:var(--surface-2,#faf6f0);border:1px solid var(--line);border-radius:12px}
+.items-row .c-ing{grid-area:ing;min-width:0}.items-row .c-cant{grid-area:cant;min-width:0}.items-row .c-unit{grid-area:unit;min-width:0}
+.items-row .mini{display:block;font-size:.8rem;font-weight:600;color:var(--ink-2);margin:0 0 .2rem}
+.items-row .del{grid-area:del;width:44px;height:44px;min-height:44px;padding:0;font-size:1.1rem;line-height:1}
+@media (max-width:560px){.items-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"ing ing ing" "cant unit del"}}
+.dlg-body .inline{flex-wrap:wrap;align-items:flex-start;gap:.5rem .75rem}
+.dlg-body .inline > *{flex:1 1 150px}
+.dlg-body .inline > .fit{flex:0 0 auto}
+.dlg-body h3{margin:1.2rem 0 .6rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:1.05rem}
 dialog{border:0;border-radius:var(--r);padding:0;width:min(720px,96vw);max-height:92vh;box-shadow:0 20px 60px rgb(0 0 0 / .3)}
 dialog::backdrop{background:rgb(43 26 18 / .45)}
 .dlg-head{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);padding:.8rem 1rem;display:flex;align-items:center;gap:.5rem;z-index:2}
@@ -806,11 +813,12 @@ function itemRow(it, idx, selfId){
   const opts = S.insumos.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre)).map(i=>`<option value="${i.id}" ${i.id===it.ref?'selected':''}>${esc(i.nombre)}</option>`).join('');
   const popts = prepas().filter(p=>p.id!==selfId).map(p=>`<option value="${p.id}" ${p.id===it.ref?'selected':''}>${esc(p.nombre)} (preparación)</option>`).join('');
   const info=refInfo(it.ref); const dims = info? [info.dim].concat(info.kind==='ins'&&info.eq&&(info.dim==='peso'||info.dim==='vol')?['medida']:[]) : ['peso'];
+  const nom=(info&&info.obj&&info.obj.nombre)||'ingrediente';
   return `<div class="items-row" data-row="${idx}">
-    <div><label class="sr" for="ir${idx}">Ingrediente</label><select id="ir${idx}" data-f="ref"><optgroup label="Insumos">${opts}</optgroup>${popts?`<optgroup label="Preparaciones">${popts}</optgroup>`:''}</select></div>
-    <div><label class="sr" for="ic${idx}">Cantidad</label><input id="ic${idx}" data-f="cant" type="text" inputmode="decimal" value="${it.cant}"></div>
-    <div><label class="sr" for="iu${idx}">Unidad</label><select id="iu${idx}" data-f="u">${unitOptions(dims,it.u)}</select></div>
-    <button type="button" class="btn small danger del" data-del="${idx}" aria-label="Quitar ingrediente">Quitar</button></div>`;
+    <div class="c-ing"><label class="mini" for="ir${idx}">Ingrediente ${idx+1}</label><select id="ir${idx}" data-f="ref"><optgroup label="Insumos">${opts}</optgroup>${popts?`<optgroup label="Preparaciones">${popts}</optgroup>`:''}</select></div>
+    <div class="c-cant"><label class="mini" for="ic${idx}">Cantidad</label><input id="ic${idx}" data-f="cant" type="text" inputmode="decimal" value="${it.cant}"></div>
+    <div class="c-unit"><label class="mini" for="iu${idx}">Unidad</label><select id="iu${idx}" data-f="u">${unitOptions(dims,it.u)}</select></div>
+    <button type="button" class="btn danger del" data-del="${idx}" aria-label="Quitar ${esc(nom)}" title="Quitar">✕</button></div>`;
 }
 function editReceta(id, tipoNuevo){
   const isNew=!id;
@@ -829,12 +837,12 @@ function editReceta(id, tipoNuevo){
   };
   openDlg(isNew?(prod?'Nuevo producto':'Nueva preparación'):'Editar '+(prod?'producto':'preparación'),`
     <div class="field"><label for="reNombre">Nombre</label><input id="reNombre" value="${esc(r.nombre)}"></div>
-    <div class="inline"><div class="field"><label for="reRinde">${prod?'Cuántas unidades salen de la tanda':'Cuánto rinde la tanda'}</label><input id="reRinde" type="text" inputmode="decimal" value="${r.rinde}"></div>
+    <div class="inline"><div class="field"><label for="reRinde">${prod?'Unidades por tanda':'Rinde por tanda'}</label><input id="reRinde" type="text" inputmode="decimal" value="${r.rinde}"></div>
     ${prod?'':`<div class="field"><label for="reRindeU">Unidad</label><select id="reRindeU">${unitOptions(['peso','vol','unidad'],r.rindeU)}</select></div>`}
-    <div class="field"><label for="reMin">Tu tiempo (minutos por tanda)</label><input id="reMin" type="number" min="0" value="${r.minutos||0}"><div class="hint">Preparar, decorar, limpiar, empaquetar.</div></div></div>
+    <div class="field"><label for="reMin">Tu tiempo (minutos)</label><input id="reMin" type="number" min="0" value="${r.minutos||0}"><div class="hint">Por tanda: preparar, decorar, limpiar y empaquetar.</div></div></div>
     ${prod?`<div class="inline"><div class="field"><label for="reCat">Categoría</label><input id="reCat" value="${esc(r.categoria||'')}"></div>
       <div class="field"><label for="rePrecio">Precio actual ($)</label><input id="rePrecio" type="text" inputmode="decimal" value="${r.precio||''}"></div>
-      <div class="field"><label for="reVentas">Ventas por mes (unidades)</label><input id="reVentas" type="number" min="0" value="${r.ventasMes||0}"></div></div>
+      <div class="field"><label for="reVentas">Ventas por mes (u)</label><input id="reVentas" type="number" min="0" value="${r.ventasMes||0}"></div></div>
       <div class="field"><label for="reIva">IVA de este producto</label><select id="reIva"><option value="21">21 %</option><option value="10.5">10,5 %</option><option value="27">27 %</option><option value="0">0 % / exento</option></select><div class="hint">Solo cuenta si sos responsable inscripto.</div></div>`:''}
     <h3>Ingredientes, packaging y preparaciones</h3>
     <div id="reItems"></div>
